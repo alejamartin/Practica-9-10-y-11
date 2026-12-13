@@ -1,12 +1,5 @@
 # Trabajo individual - Martinez Vazquez Alejandra
 
-Las tres consultas estan tambien en `martinez-vazquez-alejandra.sql`; el contenedor las ejecuta y muestra
-la pregunta y el resultado de cada una. Ninguna repite las 27 consultas del equipo.
-
-> Los resultados marcados como "esperado" son los que debe devolver la base. Compare con su captura
-> (`evidencias/ind-alejandra-1.png`, `-2.png` y `-3.png`) antes de entregar.
-
----
 
 ## Consulta 1 - Subconsulta correlacionada
 
@@ -141,8 +134,6 @@ pi id_medicamento, nombre, costo, mejor_compra (sigma costo > mejor_compra * 1.5
 ---
 
 ## Explicación de un disparador: `trg_detalle_stock`
-
-> Borrador para adaptar: reescríbalo con sus palabras antes de entregar, porque se le preguntará en clase.
 
 Este disparador mantiene al día las existencias de la sucursal cada vez que cambia una línea de venta
 (`detalle_venta`). Se ejecuta **después** (`AFTER`) de un `INSERT`, `UPDATE` o `DELETE`, una vez por renglón.
