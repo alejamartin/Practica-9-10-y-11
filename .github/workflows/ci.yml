@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  base-de-datos:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: vitalmed
+          POSTGRES_PASSWORD: vitalmed
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vitalmed -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: vitalmed
+      PGPASSWORD: vitalmed
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recrear esquema, cargar datos, ejecutar consultas y pruebas
+        run: bash scripts/run-all.sh
+
+      - name: Verificar una consulta (personas registradas = 8)
+        run: |
+          n=$(psql -X -tA -d vitalmed_db -c "SELECT COUNT(*) FROM persona")
+          echo "personas: $n"
+          test "$n" = "8"
