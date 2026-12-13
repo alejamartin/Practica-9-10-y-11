@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Comando unico del equipo: recrea la base, ejecuta cada consulta de la Parte 3 mostrando su
-# pregunta y su resultado, ejecuta las pruebas de la Parte 4 y termina con error si alguna falla.
-# No pide nada al usuario.
+# pregunta y su resultado, ejecuta las pruebas de la Parte 4, ejecuta las consultas individuales
+# de cada integrante y termina con error si alguna falla. No pide nada al usuario.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,10 +25,18 @@ for f in $(ls consultas/*.sql | LC_ALL=C sort); do
 done
 
 echo
-echo "================ 3. Pruebas de disparadores y procedimientos ================"
+echo "================ 3. Pruebas de vistas, lote, disparadores, procedimientos y permisos ================"
 for f in $(ls pruebas/*.sql | LC_ALL=C sort); do
   echo ">> ${f}"
   "${PSQL[@]}" -d "$DB" -f "$f" 2>&1
+done
+
+echo
+echo "================ 4. Consultas individuales de cada integrante ================"
+for f in $(ls integrantes/*.sql 2>/dev/null | LC_ALL=C sort || true); do
+  echo
+  echo ">> ${f}"
+  "${PSQL[@]}" -d "$DB" -f "$f"
 done
 
 echo
