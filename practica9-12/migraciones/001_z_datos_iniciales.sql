@@ -41,7 +41,7 @@ INSERT INTO empleado (id_persona, id_sucursal, contrasena, puesto, fecha_contrat
 
 INSERT INTO medicamento (id_medicamento, nombre, marca, caducidad, tipo_venta, costo) VALUES
   (101, 'Paracetamol 500mg', 'Tempra',    '2027-08-30', 'Libre',   65.00),
-  (102, 'Amoxicilina 500mg', 'Amoxil',    '2026-12-15', 'Receta', 145.00),
+  (102, 'Amoxicilina 500mg', 'Amoxil',    '2027-12-15', 'Receta', 145.00),
   (103, 'Ibuprofeno 400mg',  'Advil',     '2027-05-20', 'Libre',   92.00),
   (104, 'Loratadina 10mg',   'Clarityne', '2027-10-10', 'Libre',  110.00),
   (105, 'Losartan 50mg',     'Cozaar',    '2027-03-01', 'Receta', 230.00);

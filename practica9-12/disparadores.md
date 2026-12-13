@@ -14,8 +14,8 @@ Un disparador oculta la regla a quien lea la aplicación, por eso solo se usan d
 * **Por qué no bastaba una restricción declarativa:** un `CHECK` solo ve columnas de su propia fila. Aquí se compara `medicamento.caducidad` con `venta.fecha`, que viven en otras dos tablas; una clave foránea solo comprueba que el medicamento exista.
 * **Definición:** función `fn_rechazar_caducado()` y disparador `trg_detalle_no_caducado` (`BEFORE INSERT OR UPDATE OF id_venta, id_medicamento ON detalle_venta`).
 * **Por fila o por sentencia:** **por fila** (`FOR EACH ROW`), porque cada línea de venta puede tener un medicamento distinto. Al ser `BEFORE`, la fila se rechaza antes de escribirse.
-* **Prueba en que actúa** (`pruebas/t1-caducado-rechaza.sql`): venta del 2026-12-20 con Amoxicilina (caduca 2026-12-15).
-  * Esperado: `OK 1B: rechazada con el mensaje: No se puede vender el medicamento 102: caduco el 2026-12-15 y la venta es del 2026-12-20`
+* **Prueba en que actúa** (`pruebas/t1-caducado-rechaza.sql`): venta del 2028-01-01 con Amoxicilina (caduca 2027-12-15).
+  * Esperado: `OK 1B: rechazada con el mensaje: No se puede vender el medicamento 102: caduco el 2027-12-15 y la venta es del 2028-01-01`
   * Captura: ![Prueba 1B](evidencias/t1-rechaza.png)
 * **Prueba en que no debe actuar** (`pruebas/t1-caducado-no-actua.sql`): venta del 2026-12-06 con Paracetamol (caduca 2027-08-30).
   * Esperado: `OK 1A: la venta con medicamento vigente fue aceptada`
