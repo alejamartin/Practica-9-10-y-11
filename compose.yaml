@@ -1,22 +1,34 @@
+# Un solo comando:  docker compose up --exit-code-from runner
+# "db" es PostgreSQL 17. "runner" espera a que db responda, recrea la base desde cero
+# (DROP/CREATE DATABASE + migraciones), ejecuta las 27 consultas y las pruebas de
+# disparadores y procedimientos, y termina con codigo distinto de 0 si algo falla.
 services:
   db:
     image: postgres:17
-    container_name: vitalmed-db
     environment:
       POSTGRES_USER: vitalmed
       POSTGRES_PASSWORD: vitalmed
-      POSTGRES_DB: vitalmed_db
     ports:
-      - "5432:5432"
-    volumes:
-      # Todo .sql de esta carpeta se ejecuta, en orden alfabetico, al crear la base por primera vez
-      - ./practica9-12/migraciones:/docker-entrypoint-initdb.d:ro
-      - vitalmed_data:/var/lib/postgresql/data
+      # Puerto aleatorio solo en localhost, para no chocar con otro PostgreSQL.
+      # Para fijarlo:  DB_PORT=5432 docker compose up -d db
+      - "127.0.0.1:${DB_PORT:-}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U vitalmed -d vitalmed_db"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U vitalmed -d postgres"]
+      interval: 3s
       timeout: 5s
-      retries: 10
+      retries: 20
 
-volumes:
-  vitalmed_data:
+  runner:
+    image: postgres:17
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: vitalmed
+      PGPASSWORD: vitalmed
+    working_dir: /work
+    volumes:
+      - ./practica9-12:/work/practica9-12:ro
+      - ./scripts:/work/scripts:ro
+    entrypoint: ["bash", "/work/scripts/run-all.sh"]
